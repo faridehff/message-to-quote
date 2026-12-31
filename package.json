@@ -1,0 +1,20 @@
+{
+  "name": "message-to-quote",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Turns a messy customer message into a reviewed quote and a calendar booking.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test",
+    "eval": "node evals/run.ts",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

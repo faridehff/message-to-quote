@@ -1,0 +1,8 @@
+[
+  { "id": "tap", "name": "leaking tap repair", "pattern": "\\b(taps?|faucet)\\b", "min": 80, "max": 120, "hours": 1, "ask": ["a photo of the tap"] },
+  { "id": "boiler", "name": "boiler check", "pattern": "\\b(boiler|no hot water|heating)\\b", "min": 90, "max": 130, "hours": 1, "ask": ["the boiler make and model"] },
+  { "id": "toilet", "name": "toilet repair", "pattern": "\\b(toilet|loo|cistern)\\b", "min": 85, "max": 140, "hours": 1, "ask": [] },
+  { "id": "drain", "name": "blocked drain clearance", "pattern": "\\b(drains?|blocked sink|sink (is |was )?(blocked|clogged))\\b", "min": 95, "max": 160, "hours": 2, "ask": [] },
+  { "id": "radiator", "name": "radiator repair", "pattern": "\\b(radiators?|rads?)\\b", "min": 80, "max": 130, "hours": 1, "ask": ["how many radiators are affected"] },
+  { "id": "pipe", "name": "pipe leak repair", "pattern": "\\b(burst|(leaking|leaky) pipes?|pipes? (is |are )?leaking)\\b", "min": 110, "max": 190, "hours": 2, "ask": ["a photo of the leak"] }
+]

@@ -1,0 +1,30 @@
+:root { --ink: #16282f; --soft: #52666e; --line: #d3dde0; --page: #eef3f4; --blue: #075e78; --warn: #9d2f16; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--page); }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 20px 24px; background: var(--ink); color: #fff; }
+h1 { font-size: 1.3rem; margin: 0; } h2 { font-size: 1.1rem; margin: 0; } h3 { font-size: 1rem; margin: 28px 0 8px; }
+header p { margin: 0; color: #c6d5da; flex: 1; }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1080px; margin: 0 auto; padding: 24px; align-items: start; }
+section { background: #fff; border-radius: 12px; padding: 20px; min-width: 0; }
+.title { display: flex; justify-content: space-between; align-items: center; min-height: 44px; margin-bottom: 8px; }
+.chat { height: 300px; overflow-y: auto; background: #e6ecea; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.chat p { margin: 0; padding: 8px 12px; border-radius: 8px; max-width: 85%; background: #fff; align-self: flex-start; overflow-wrap: anywhere; white-space: pre-wrap; }
+.chat .customer { background: #cfeccb; align-self: flex-end; }
+.samples { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+label { display: block; font-weight: 600; margin: 8px 0 4px; }
+textarea, input, select { width: 100%; font: inherit; color: inherit; padding: 9px 10px; border: 1px solid #81949b; border-radius: 6px; background: #fff; }
+button { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 16px; border: 1px solid var(--blue); border-radius: 6px; background: var(--blue); color: #fff; cursor: pointer; }
+button.quiet { background: #fff; color: var(--blue); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+:focus-visible { outline: 3px solid #e59b21; outline-offset: 2px; }
+#compose button { margin-top: 10px; width: 100%; }
+.draft { border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+.draft h3 { margin: 0; font-size: 1.1rem; }
+.draft .price { font-size: 1.5rem; font-weight: 700; margin: 8px 0 0; }
+.draft p { margin: 6px 0; } .soft { color: var(--soft); }
+.alert, #error { color: var(--warn); font-weight: 600; } #error:empty { display: none; }
+.reply { background: var(--page); border-radius: 8px; padding: 10px 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#bookings { list-style: none; margin: 0; padding: 0; } #bookings li { padding: 10px 0; border-top: 1px solid var(--line); } #bookings span { display: block; color: var(--soft); }
+@media (max-width: 760px) { main { grid-template-columns: 1fr; padding: 12px; } .chat { height: 220px; } }

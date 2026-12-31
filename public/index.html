@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Message to Quote</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Message to Quote</h1>
+    <p>Simulator. Nothing is sent to a real phone.</p>
+    <button id="reset" class="quiet">Start again</button>
+  </header>
+  <main>
+    <section aria-labelledby="customer-title">
+      <div class="title"><h2 id="customer-title">Customer</h2><button id="next" class="quiet">New customer</button></div>
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <div id="samples" class="samples"></div>
+      <form id="compose">
+        <label for="text">Message</label>
+        <textarea id="text" rows="3" maxlength="2000" required></textarea>
+        <button>Send message</button>
+      </form>
+    </section>
+    <section aria-labelledby="owner-title">
+      <div class="title"><h2 id="owner-title">Plumber</h2></div>
+      <p id="error" role="alert"></p>
+      <div id="drafts" aria-live="polite"></div>
+      <h3>Calendar</h3>
+      <ul id="bookings"></ul>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "workingDays": [1, 2, 3, 4, 5],
+  "opens": 8,
+  "closes": 18,
+  "busy": [
+    { "inDays": 1, "from": 8, "to": 12, "title": "Bathroom refit" },
+    { "inDays": 4, "from": 9, "to": 15, "title": "Boiler service round" },
+    { "inDays": 5, "from": 13, "to": 17, "title": "Kitchen install" }
+  ]
+}
