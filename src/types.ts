@@ -23,6 +23,10 @@ export interface Enquiry {
   availability: Availability;
   urgent: boolean;
   gasSmell: boolean;
+  /** They also want work that is not in the price book, so the price is incomplete. */
+  unlistedWork: boolean;
+  /** "backup" means the AI failed and keyword rules were used instead. */
+  readBy: "ai" | "rules" | "backup";
 }
 
 /** Swap in an AI model by implementing this one function. */

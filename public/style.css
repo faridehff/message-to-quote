@@ -16,6 +16,7 @@ textarea, input, select { width: 100%; font: inherit; color: inherit; padding: 9
 button { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 16px; border: 1px solid var(--blue); border-radius: 6px; background: var(--blue); color: #fff; cursor: pointer; }
 button.quiet { background: #fff; color: var(--blue); }
 button:disabled { opacity: .5; cursor: not-allowed; }
+.busy { cursor: progress; }
 :focus-visible { outline: 3px solid #e59b21; outline-offset: 2px; }
 #compose button { margin-top: 10px; width: 100%; }
 .draft { border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 14px; }

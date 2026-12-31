@@ -44,5 +44,7 @@ export async function extractWithRules(text: string, services: Service[]): Promi
     availability: findAvailability(text),
     urgent: /\b(urgent|asap|emergency|burst|flood(ing|ed)?|pouring|everywhere)\b/i.test(text),
     gasSmell: /\b(smell(s|ing)?( of| like)? gas|gas (smell|leak))\b/i.test(text),
+    unlistedWork: false, // Keyword rules cannot tell.
+    readBy: "rules",
   };
 }

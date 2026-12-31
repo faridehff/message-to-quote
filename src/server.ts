@@ -1,8 +1,10 @@
+import Anthropic from "@anthropic-ai/sdk";
 import { readFile } from "node:fs/promises";
 import { createServer, type IncomingMessage } from "node:http";
 import { at, describeSlot } from "./calendar.ts";
 import { Desk, DeskError, type Edit } from "./desk.ts";
 import { extractWithRules } from "./extract.ts";
+import { claudeExtractor, withRulesBackup } from "./extract-claude.ts";
 import { missingDetails } from "./reply.ts";
 import type { Service, Slot } from "./types.ts";
 
@@ -11,11 +13,14 @@ const json = async (path: string) => JSON.parse(await readFile(new URL(path, roo
 const services: Service[] = await json("data/price-book.json");
 const { busy, ...hours } = await json("data/calendar.json");
 
+const useAI = process.env.EXTRACTOR === "claude";
+const extract = useAI ? withRulesBackup(claudeExtractor(new Anthropic(), process.env.CLAUDE_MODEL || undefined)) : extractWithRules;
+
 function newDesk(): Desk {
   const today = new Date();
   const bookings = busy.map((b: { inDays: number; from: number; to: number; title: string }) =>
     ({ start: at(today, b.inDays, b.from), end: at(today, b.inDays, b.to), title: b.title }));
-  return new Desk(services, hours, bookings, extractWithRules);
+  return new Desk(services, hours, bookings, extract);
 }
 let desk = newDesk();
 
@@ -24,7 +29,7 @@ const view = () => ({
   messages: desk.messages,
   drafts: desk.drafts.map((d) => ({
     id: d.id, sender: d.sender, status: d.status, name: d.enquiry.name, postcode: d.enquiry.postcode,
-    urgent: d.enquiry.urgent, gasSmell: d.enquiry.gasSmell, services: d.services.map((s) => s.name),
+    urgent: d.enquiry.urgent, gasSmell: d.enquiry.gasSmell, unlistedWork: d.enquiry.unlistedWork, readBy: d.enquiry.readBy, services: d.services.map((s) => s.name),
     missing: missingDetails(d), min: d.min, max: d.max, slot: d.slot && label(d.slot),
     options: d.options.map(label), note: d.note, reply: d.reply,
   })),
@@ -87,4 +92,4 @@ const server = createServer(async (req, res) => {
 
 const port = Number(process.env.PORT ?? 4310);
 // Local only: the simulator has no login.
-server.listen(port, "127.0.0.1", () => console.log(`Open http://localhost:${port}`));
+server.listen(port, "127.0.0.1", () => console.log(`Open http://localhost:${port} (reading messages with ${useAI ? "Claude" : "keyword rules"})`));

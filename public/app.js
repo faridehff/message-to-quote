@@ -28,6 +28,8 @@ function field(text, input) {
 }
 
 async function call(path, data) {
+  document.body.classList.toggle("busy", true);
+  $("compose").querySelector("button").disabled = true;
   $("error").textContent = "";
   try {
     const res = await fetch(path, data && { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
@@ -39,6 +41,9 @@ async function call(path, data) {
   } catch (error) {
     $("error").textContent = error instanceof TypeError ? "Can't reach the app. Check that it is still running." : error.message;
     return false;
+  } finally {
+    document.body.classList.toggle("busy", false);
+    $("compose").querySelector("button").disabled = false;
   }
 }
 
@@ -73,6 +78,8 @@ function card(draft) {
     node.append(el("p", draft.min === null ? "Needs your price" : `£${draft.min} to £${draft.max}`, "price"));
     node.append(el("p", draft.slot?.label ?? "No matching free time", "soft"));
   }
+  if (draft.unlistedWork && draft.services.length) node.append(el("p", "They also want work that is not on your price list. Check the price.", "alert"));
+  if (draft.readBy === "backup") node.append(el("p", "AI was unavailable, so this was read with basic rules. Check it carefully.", "alert"));
   if (draft.status === "sent") { node.append(el("p", "Sent. Waiting for the customer.", "soft")); return node; }
   if (editing === draft.id) { node.append(editForm(draft)); return node; }
   node.append(el("p", draft.reply, "reply"));

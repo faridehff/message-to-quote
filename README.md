@@ -8,7 +8,7 @@ becomes a draft for **Sarah, M20**: tap repair and boiler check, £170 to £250,
 
 ## Status
 
-This is a prototype that runs in a simulator on your own computer. It is **not yet connected** to WhatsApp, Google Calendar or an AI model. Prices, bookings and messages are made up, and data is lost when the app stops.
+This is a prototype that runs in a simulator on your own computer. It can read messages with Claude or with free keyword rules. It is **not yet connected** to WhatsApp or Google Calendar. Prices, bookings and messages are made up, and data is lost when the app stops.
 
 ## Run it
 
@@ -21,6 +21,16 @@ npm start
 
 Open http://localhost:4310, choose a sample message and send it.
 
+### Use AI
+
+Without a key, the app uses keyword rules. To read messages with Claude:
+
+1. Copy `.env.example` to `.env`.
+2. Paste a key from the [Claude Console](https://platform.claude.com) and remove the `#` before it. Or sign in with `ant auth login` ([ant CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)).
+3. Run `npm start` again.
+
+Each message is then sent to Anthropic and billed to your account. Use made-up messages until you have a privacy notice and have checked data retention.
+
 ## How it works
 
 1. A customer message arrives.
@@ -32,13 +42,15 @@ Open http://localhost:4310, choose a sample message and send it.
 ## Rules
 
 - **Prices come only from the price book.** Work that isn't listed needs a price from the plumber.
+- **The AI never sees or sets a price.** It only picks services from the list.
+- **If the AI fails**, keyword rules take over and the draft says so.
 - **Nothing is sent without approval.**
 - **Two open drafts are never offered the same time.**
 - **A gas smell gets safety advice**, not a quote.
 
 ## Accuracy
 
-Messages are currently read with keyword rules. On 30 made-up messages in `evals/messages.json`:
+Keyword rules on the 30 made-up messages in `evals/messages.json`:
 
 | Field | Correct |
 |---|---|
@@ -46,11 +58,12 @@ Messages are currently read with keyword rules. On 30 made-up messages in `evals
 | Postcode | 29 of 30 |
 | Urgency | 25 of 30 |
 
-The rules miss meaning. For example, "the boiler is fine" still adds a boiler check. These scores are the baseline an AI model has to beat.
+The rules miss meaning. For example, "the boiler is fine" still adds a boiler check. Claude has not been scored yet. The AI instructions were written with these messages in view, so a good score here will need checking on new messages.
 
 ```
 npm test
-npm run eval
+npm run eval            # keyword rules, free
+npm run eval -- --ai    # Claude, about 30 billed calls
 npm run typecheck
 ```
 
@@ -61,7 +74,7 @@ npm run typecheck
 
 ## Next
 
-1. Read messages with an AI model and compare the scores
+1. Score Claude against the keyword rules
 2. Connect a WhatsApp Business test number
 3. Android app with a notification and a Send button
 4. Google Calendar
