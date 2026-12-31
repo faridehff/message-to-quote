@@ -6,9 +6,13 @@ Turns a messy customer message into a quote and a time slot that a plumber can c
 
 becomes a draft for **Sarah, M20**: tap repair and boiler check, £170 to £250, at the first free time after 16:00.
 
+![The simulator: a customer message on the left, the drafted quote and calendar on the right](docs/screenshot.png)
+
 ## Status
 
-This is a prototype that runs in a simulator on your own computer. It can read messages with Claude or with free keyword rules. It is **not yet connected** to WhatsApp or Google Calendar. Prices, bookings and messages are made up, and data is lost when the app stops.
+This is a prototype that runs in a simulator on your own computer. It reads messages with free keyword rules. It is **not yet connected** to WhatsApp or Google Calendar.
+
+There is also code for reading messages with Claude. It passes tests that use simulated replies, but **it has not been run against the real Claude API yet**. Prices, bookings and messages are made up, and data is lost when the app stops.
 
 ## Run it
 
@@ -21,9 +25,9 @@ npm start
 
 Open http://localhost:4310, choose a sample message and send it.
 
-### Use AI
+### Optional: read messages with Claude
 
-Without a key, the app uses keyword rules. To read messages with Claude:
+This part is untested with the real API. To try it:
 
 1. Copy `.env.example` to `.env`.
 2. Paste a key from the [Claude Console](https://platform.claude.com) and remove the `#` before it. Or sign in with `ant auth login` ([ant CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)).
@@ -58,7 +62,7 @@ Keyword rules on the 30 made-up messages in `evals/messages.json`:
 | Postcode | 29 of 30 |
 | Urgency | 25 of 30 |
 
-The rules miss meaning. For example, "the boiler is fine" still adds a boiler check. Claude has not been scored yet. The AI instructions were written with these messages in view, so a good score here will need checking on new messages.
+The rules miss meaning. For example, "the boiler is fine" still adds a boiler check. Claude has not been scored. The AI instructions were written with these messages in view, so a good score here will need checking on new messages.
 
 ```
 npm test
